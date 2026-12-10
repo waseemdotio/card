@@ -6,57 +6,86 @@
 <title>Library Membership Card</title>
 <style>
   :root{
-    --black:#0c0c0c; --charcoal:#303030; --gold:#d4af37; --light:#f4d675; --dark:#b08a1e; --ink:#141414;
+    --black:#14110a; --brown:#4a4129; --gold:#d4af37; --light:#f4d675; --dark:#b08a1e; --ink:#141414;
   }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:#e9e9e9;font-family:"Segoe UI",Roboto,Arial,sans-serif;
-       display:flex;align-items:flex-start;justify-content:center;padding:16px}
-  .card{width:100%;max-width:520px;background:#fff;border-radius:22px;overflow:hidden;
-        box-shadow:0 10px 30px rgba(0,0,0,.25)}
-  .head{background:linear-gradient(120deg,var(--black),var(--charcoal));color:#fff;text-align:center;
-        padding:18px 12px 16px;border-bottom:5px solid var(--gold);position:relative}
+  body{margin:0;min-height:100vh;background:#d9d9d9;font-family:"Segoe UI",Roboto,Arial,sans-serif;
+       display:flex;flex-direction:column;align-items:center;padding:14px;gap:14px}
+  .card{width:100%;max-width:520px;background:#fff;border-radius:26px;overflow:hidden;
+        box-shadow:0 10px 30px rgba(0,0,0,.28)}
+
+  /* header */
+  .head{background:linear-gradient(115deg,#2b2417 0%,var(--brown) 55%,#3a321f 100%);color:#fff;text-align:center;
+        padding:20px 12px 40px;border-bottom:5px solid var(--gold);position:relative;overflow:hidden}
   .head::before{content:"";position:absolute;inset:0;
-        background:linear-gradient(115deg,rgba(212,175,55,.28) 0 28%,rgba(244,214,117,.12) 28% 62%,rgba(176,138,30,.2) 62% 100%)}
+        background:linear-gradient(115deg,rgba(0,0,0,.35) 0 22%,transparent 22% 100%)}
   .head>*{position:relative}
-  .h1{font:700 15px Georgia,serif;color:var(--light);letter-spacing:.5px}
-  .h2{font:700 25px Georgia,serif;margin:2px 0 6px}
-  .h3{font:600 12px "Segoe UI",Arial,sans-serif;color:var(--light);letter-spacing:1px}
-  .body{padding:18px}
-  .top{display:flex;gap:16px;align-items:center}
-  .avatar{flex:0 0 96px;height:116px;border-radius:14px;border:3px solid var(--gold);
+  .h1{font:700 15px Georgia,serif;color:var(--light);letter-spacing:1px}
+  .h2{font:700 27px Georgia,serif;margin:2px 0 8px;letter-spacing:.5px}
+  .h3{font:600 11px "Segoe UI",Arial,sans-serif;color:var(--light);letter-spacing:1.2px}
+
+  /* photo overlaps header */
+  .body{padding:0 18px 18px}
+  .top{display:flex;gap:14px;align-items:flex-start;margin-top:-28px}
+  .photo{flex:0 0 100px;height:122px;border-radius:16px;border:4px solid var(--gold);background:#fff;padding:3px;position:relative;z-index:2}
+  .photo .in{width:100%;height:100%;border-radius:10px;overflow:hidden;
           background:linear-gradient(160deg,#2a2a2a,#0c0c0c);color:var(--light);
-          display:flex;align-items:center;justify-content:center;font:700 38px Georgia,serif}
-  .lv{margin:0 0 7px;line-height:1.25}
-  .lv .l{color:var(--dark);font-weight:600;font-size:14px;margin-right:6px}
+          display:flex;align-items:center;justify-content:center;font:700 36px Georgia,serif}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .info{flex:1;min-width:0;padding-top:34px}
+  .lv{margin:0 0 6px;line-height:1.25}
+  .lv .l{color:var(--dark);font-weight:600;font-size:13px;display:block}
   .lv .v{font-family:Georgia,serif;font-weight:700;color:var(--ink);word-break:break-word}
-  .name .v{font-size:20px}.father .v{font-size:17px}.desg .v{font-size:15px;color:#3c3c3c}
-  .bar{width:70px;height:4px;background:var(--gold);margin:14px 0 12px;border-radius:2px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
-  .f .l{display:block;color:var(--dark);font-weight:600;font-size:11px;letter-spacing:.6px;text-transform:uppercase}
+  .name .v{font-size:20px}.father .v{font-size:16px}.desg .v{font-size:15px;color:#3c3c3c}.cn .v{font-size:15px}
+  .bar{width:80px;height:4px;background:var(--gold);margin:12px 0 14px;border-radius:2px}
+
+  /* fields */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+  .f .l{display:block;color:var(--dark);font-weight:600;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
   .f .v{display:block;color:var(--ink);font-weight:700;font-size:16px;word-break:break-word}
   .full{grid-column:1/-1}
+  .f.addr .v{font-size:14px}
+
   .status{margin:16px 0 4px;text-align:center;font-weight:700;letter-spacing:1px;padding:8px;border-radius:10px;font-size:14px}
   .ok{background:#e6f4ea;color:#14753a}.bad{background:#fde8e8;color:#b3261e}
-  .sign{margin-top:14px;text-align:center}
+
+  .sign{margin-top:16px;text-align:center}
   .sign .line{width:60%;margin:0 auto 4px;border-top:2px solid var(--dark)}
   .sign .a{font-size:12px;color:#5a5a5a}.sign .b{font:700 13px Georgia,serif;color:var(--ink)}
-  .foot{background:linear-gradient(90deg,var(--black),var(--charcoal));color:#fff;text-align:center;
-        padding:14px 12px;border-top:4px solid var(--light);font-size:13px;line-height:1.5}
-  .foot a{color:var(--light);font-weight:700;text-decoration:none;font-size:14px}
+
+  /* footer */
+  .foot{background:linear-gradient(90deg,#0c0c0c,#2a2a2a);color:#fff;text-align:center;
+        padding:14px 12px;border-top:4px solid var(--light);font-size:13px;line-height:1.55}
+  .foot a{color:var(--light);font-weight:700;text-decoration:none;font-size:15px}
+
+  /* books button */
+  .books{width:100%;max-width:520px;display:block;text-align:center;text-decoration:none;
+         background:linear-gradient(180deg,var(--light),var(--gold));color:#1b1500;
+         font:700 17px "Segoe UI",Arial,sans-serif;padding:16px 18px;border-radius:14px;
+         box-shadow:0 6px 16px rgba(0,0,0,.25);border:2px solid var(--dark)}
+  .books:active{transform:translateY(1px)}
+  .books:focus-visible{outline:3px solid #000;outline-offset:3px}
+  .books[hidden]{display:none}
+
   .err{padding:40px 20px;text-align:center;color:#b3261e;font-weight:600}
+  @media (max-width:360px){.photo{flex-basis:84px;height:104px}.name .v{font-size:18px}}
 </style>
 </head>
 <body>
 <div class="card" id="card"></div>
+<a class="books" id="books" href="#" target="_blank" rel="noopener" hidden>View &amp; Read Online Books</a>
 
 <script>
 (function () {
+  // >>> Yahan apni online books website ka link likhein <<<
+  var BOOKS_URL = "https://example.com/books";
+
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
-  // yyMMdd  ->  Date  (agar pehle se text ho to waisa hi dikhao)
+  // yyMMdd -> Date
   function parseDate(s){
     if (/^\d{6}$/.test(s)) return new Date(2000 + (+s.slice(0,2)), (+s.slice(2,4)) - 1, +s.slice(4,6));
     return null;
@@ -68,14 +97,25 @@
   }
 
   var card = document.getElementById("card");
-  var raw = new URLSearchParams(location.search).get("d");
+  var params = new URLSearchParams(location.search);
+  var raw = params.get("d");
   if (!raw) { card.innerHTML = '<div class="err">Invalid or missing card data.<br>Please scan the QR code on the card again.</div>'; return; }
 
+  // d = id_name_father_designation_cnic_join_expire_mobile_address
   var p = raw.split("_");
-  var f = { id:p[0]||"", name:p[1]||"", father:p[2]||"", desg:p[3]||"", cnic:p[4]||"", join:p[5]||"", exp:p[6]||"", mobile:p[7]||"" };
+  var f = {
+    id:p[0]||"", name:p[1]||"", father:p[2]||"", desg:p[3]||"", cnic:p[4]||"",
+    join:p[5]||"", exp:p[6]||"", mobile:p[7]||"", addr:p.slice(8).join(" ")
+  };
   if (!f.id || !f.name) { card.innerHTML = '<div class="err">Invalid card data.</div>'; return; }
 
   var initials = f.name.trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("");
+
+  // optional photo: &photo=https://.../pic.jpg
+  var photo = params.get("photo");
+  var photoHtml = (photo && /^https?:\/\//i.test(photo))
+    ? '<img src="' + esc(photo) + '" alt="Photo" onerror="this.parentNode.textContent=\'' + esc(initials) + '\'">'
+    : esc(initials);
 
   var status = "";
   var ed = parseDate(f.exp);
@@ -91,24 +131,32 @@
     '<div class="h2">MINES &amp; MINERALS</div>' +
     '<div class="h3">LIBRARY MEMBERSHIP CARD</div></div>' +
     '<div class="body">' +
-      '<div class="top"><div class="avatar">' + esc(initials) + '</div><div>' +
-        '<p class="lv name"><span class="l">Name:</span><span class="v">' + esc(f.name) + '</span></p>' +
-        '<p class="lv father"><span class="l">Father Name:</span><span class="v">' + esc(f.father) + '</span></p>' +
-        '<p class="lv desg"><span class="l">Designation:</span><span class="v">' + esc(f.desg) + '</span></p>' +
-      '</div></div>' +
+      '<div class="top">' +
+        '<div class="photo"><div class="in">' + photoHtml + '</div></div>' +
+        '<div class="info">' +
+          '<p class="lv name"><span class="l">Name:</span><span class="v">' + esc(f.name) + '</span></p>' +
+          '<p class="lv father"><span class="l">Father Name:</span><span class="v">' + esc(f.father) + '</span></p>' +
+          '<p class="lv desg"><span class="l">Designation:</span><span class="v">' + esc(f.desg) + '</span></p>' +
+          '<p class="lv cn"><span class="l">ID Card No:</span><span class="v">' + esc(f.cnic) + '</span></p>' +
+        '</div>' +
+      '</div>' +
       '<div class="bar"></div>' +
       '<div class="grid">' +
         '<div class="f"><span class="l">ID No</span><span class="v">' + esc(f.id) + '</span></div>' +
-        '<div class="f"><span class="l">ID Card No (C.N.I.C)</span><span class="v">' + esc(f.cnic) + '</span></div>' +
         '<div class="f"><span class="l">Joined Date</span><span class="v">' + esc(showDate(f.join)) + '</span></div>' +
         '<div class="f"><span class="l">Expire Date</span><span class="v">' + esc(showDate(f.exp)) + '</span></div>' +
-        '<div class="f full"><span class="l">Mobile</span><span class="v">' + esc(f.mobile) + '</span></div>' +
+        '<div class="f"><span class="l">Mobile</span><span class="v">' + esc(f.mobile) + '</span></div>' +
+        (f.addr ? '<div class="f addr full"><span class="l">Address</span><span class="v">' + esc(f.addr) + '</span></div>' : '') +
       '</div>' + status +
       '<div class="sign"><div class="line"></div><div class="a">Authorized Signature</div>' +
       '<div class="b">Directorate General of Mines &amp; Minerals</div></div>' +
     '</div>' +
     '<div class="foot">Poonch House Office, Multan Rd, Poonch House Colony Chauburji Quarters, Lahore, 54000<br>' +
     'Phone: <a href="tel:+924299212724">+92 42 99212724</a></div>';
+
+  var b = document.getElementById("books");
+  b.href = BOOKS_URL;
+  b.hidden = false;
 
   document.title = f.name + " - Library Card";
 })();
